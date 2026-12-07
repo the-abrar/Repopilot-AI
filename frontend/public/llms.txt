@@ -1,0 +1,63 @@
+# RepoPilot AI
+
+RepoPilot AI is a spatial code intelligence platform that indexes GitHub repositories using hybrid AST RAG and automated PR review. Users can query codebases in natural language, receive architecture diagrams (Mermaid), cited code references, and PR review summaries through a visionOS-style glass interface.
+
+## Purpose
+
+- Index GitHub repositories (public and private via PAT)
+- Answer questions about architecture, symbols, and code using RAG
+- Generate Mermaid architecture diagrams
+- Provide automated PR reviews with GitHub webhook integration
+- Stream AI answers with cited file references
+
+## Endpoints
+
+### `POST /api/ingest`
+Start indexing a GitHub repository.
+- Body: `{ url: string, maxFiles?: number, token?: string }`
+- SSE stream of ingestion events: `fetching`, `parsing`, `embedding`, `indexed`
+
+### `GET /api/repo/:id`
+Get repository metadata and status.
+
+### `POST /api/chat`
+Stream a chat answer with sources.
+- Body: `{ repoId: string, message: string, history: ChatMessage[] }`
+- SSE stream of tokens with `onSources` callback for cited references
+
+### `GET /api/repo/:id/file/:path`
+Fetch a specific file's content, language, and line range.
+
+### `POST /api/webhooks/github`
+Receive GitHub webhook events to trigger automated PR reviews.
+
+### `GET /api/repo/:id/reviews`
+List PR reviews for a repository.
+
+### `POST /api/repo/:id/reviews/test`
+Trigger a test PR review for a given PR number.
+
+## Features
+
+- **Hybrid AST RAG**: Combines abstract syntax tree parsing with vector embeddings for precise code retrieval
+- **Architecture Diagrams**: Mermaid diagrams generated from repository structure
+- **Cited Sources**: Every AI answer includes file:line citations with clickable navigation
+- **PR Reviews**: Automated review summaries via GitHub webhooks
+- **Spatial Interface**: visionOS-style glass panels with equal-height file tree, chat, and code viewer columns
+- **AI Orb Avatar**: Video-powered 3D specular glass sphere that reacts to idle/thinking/speaking states
+- **Ambient Background**: Looping iridescent liquid-ring video behind glass windows
+
+## Tech Stack
+
+- Next.js (App Router, Server Components)
+- React + TypeScript
+- Tailwind CSS
+- Framer Motion
+- Mermaid (diagrams)
+- react-syntax-highlighter (code highlighting)
+- Vercel AI SDK (SSE streaming)
+
+## Contact
+
+Repository: https://github.com/RepoPilot/RepoPilot-AI
+Documentation: https://docs.repopilot.ai

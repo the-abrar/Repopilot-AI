@@ -1,0 +1,23 @@
+﻿# Python & Backend
+backend/.venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/.env
+.env
+
+# Next.js & Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
+frontend/.env*.local
+
+# Temp test files
+body.json
+chat_body.json
+pr_payload.json
+.DS_Store
+
+backend/.flashrank_cache/
+.flashrank_cache/
