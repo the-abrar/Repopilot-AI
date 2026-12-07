@@ -1,29 +1,43 @@
-﻿<div align="center">
+<div align="center">
 
 <!-- Animated Hero Banner -->
-<img src="https://vercel.app" width="100%" alt="RepoPilot AI Banner" />
+<img src="https://capsule-render.vercel.app/api?type=waving&height=240&color=0:F97316,50:FB923C,100:7C2D12&text=RepoPilot%20AI&fontColor=ffffff&fontSize=64&fontAlignY=38&animation=fadeIn&desc=Agentic%20Developer%20Intelligence%20for%20any%20GitHub%20Repository&descSize=18&descAlignY=60" width="100%" alt="RepoPilot AI Banner" />
 
 <!-- Animated Typing Tagline -->
-<a href="https://vercel.app">
-  <img src="https://demolab.com" alt="Typing SVG" />
+<a href="https://repopilot-ai-36o3.vercel.app">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=1000&color=F97316&center=true&vCenter=true&width=820&lines=Chat+with+any+GitHub+codebase;Verifiable+%5Bfile%3Astart-end%5D+line+citations;Auto-generated+Mermaid+architecture+diagrams;Automated+GitHub+Pull+Request+reviews" alt="Typing SVG" />
 </a>
 
 <br />
 
 <!-- Live Demo & Tech Stack Badges -->
-[![Live Demo](https://shields.io🚀_Live_Demo-repopilot--ai--36o3.vercel.app-F97316?style=for-the-badge)](https://vercel.app)
-[![GitHub Repo](https://shields.io)](https://github.com)
-[![License: MIT](https://shields.io)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-repopilot--ai--36o3.vercel.app-F97316?style=for-the-badge)](https://repopilot-ai-36o3.vercel.app)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Repopilot--AI-181717?style=for-the-badge&logo=github)](https://github.com/jabirabrar004-creator/Repopilot-AI)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-![Next.js](https://shields.io)
-![TypeScript](https://shields.io)
-![FastAPI](https://shields.io)
-![Python](https://shields.io)
-![PostgreSQL](https://shields.io)
-![Google Gemini](https://shields.io)
-![Tailwind CSS](https://shields.io)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Google Gemini](https://img.shields.io/badge/Google_Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 
 </div>
+
+---
+
+## 📑 Table of Contents
+
+- [✨ Overview](#-overview)
+- [🖼️ Product Showcase & Screenshots](#️-product-showcase--screenshots)
+- [🚀 Key Capabilities](#-key-capabilities)
+- [🏗️ System Architecture](#️-system-architecture)
+- [🛠️ Tech Stack](#️-tech-stack)
+- [🗺️ Project Roadmap](#️-project-roadmap)
+- [💻 Local Setup & Development](#-local-setup--development)
+- [⭐ Star History](#-star-history)
+- [🤝 Contributing & License](#-contributing--license)
 
 ---
 
@@ -31,7 +45,7 @@
 
 **RepoPilot AI** is an agentic developer intelligence platform that ingests any public or private GitHub repository, parses its source code into semantic **AST (Abstract Syntax Tree) symbol chunks**, indexes them into **PostgreSQL + `pgvector`**, and lets engineers interrogate their codebase in real time with **verifiable `[file:start-end]` line citations**, **auto-generated Mermaid architecture diagrams**, and **automated GitHub Pull Request reviews**.
 
-🔗 **Live Application:** [https://vercel.app](https://vercel.app)
+🔗 **Live Application:** [https://repopilot-ai-36o3.vercel.app](https://repopilot-ai-36o3.vercel.app)
 
 ---
 
@@ -164,7 +178,7 @@ flowchart LR
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com
+git clone https://github.com/jabirabrar004-creator/Repopilot-AI.git
 cd Repopilot-AI
 ```
 
@@ -191,9 +205,25 @@ Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 
 ---
 
+## ⭐ Star History
+
+<a href="https://www.star-history.com/?repos=jabirabrar004-creator%2FRepopilot-AI&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=jabirabrar004-creator/Repopilot-AI&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=jabirabrar004-creator/Repopilot-AI&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=jabirabrar004-creator/Repopilot-AI&type=date&legend=top-left" />
+ </picture>
+</a>
+
+---
+
 ## 🤝 Contributing & License
 
 Contributions, issues, and feature requests are welcome! Feel free to open an issue or submit a pull request.  
 Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for more information.
 
 <div align="center">
+
+⭐ If RepoPilot AI helps you, please give the repo a star!
+
+</div>
