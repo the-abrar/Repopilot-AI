@@ -60,6 +60,11 @@ class Settings(BaseSettings):
     GITHUB_CONCURRENCY: int = 10
     PR_REVIEW_MAX_DIFF_CHARS: int = 24000
 
+    # --- OpenAI (Phase 3 embeddings) ---
+    OPENAI_API_KEY: str = ""
+    OPENAI_EMBEDDING_MODEL: str = "text-embedding-3-small"
+    OPENAI_EMBEDDING_DIMENSIONS: int = 768
+
     CHUNK_MAX_CHARS: int = 2000
     CHUNK_MIN_CHARS: int = 120
     CHUNK_FALLBACK_LINES: int = 60
@@ -69,7 +74,7 @@ class Settings(BaseSettings):
         "http://localhost:3000"
     ]
 
-    MAX_FILE_SIZE_BYTES: int = 200000
+    MAX_FILE_SIZE_BYTES: int = 100000
     MAX_FILES_PER_REPO: int = 1500
     MAX_CHUNKS_PER_REPO: int = 400
 
@@ -104,6 +109,11 @@ class Settings(BaseSettings):
     # --- SSE / ingestion (Phase 4) ---
     SSE_HEARTBEAT_SECONDS: int = 15
     INGEST_MAX_CONCURRENT_JOBS: int = 2
+
+    # --- Redis / ARQ (Phase 4 background jobs) ---
+    REDIS_HOST: str = "localhost"
+    REDIS_PORT: int = 6379
+    REDIS_URL: str = ""
 
     # --- Diagram (Phase 4) ---
     DIAGRAM_MAX_NODES: int = 20

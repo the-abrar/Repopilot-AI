@@ -10,6 +10,7 @@ from __future__ import annotations
 import asyncio
 import base64
 import logging
+import re
 import time
 from collections.abc import AsyncIterator, Iterable
 from dataclasses import dataclass, field
@@ -836,3 +837,123 @@ class GitHubService:
                 )
 
         yield FetchEvent(kind="done", message="finished", current=total, total=total)
+
+    # ------------------------------------------------------------------
+    # Pull Request Reviews API (Phase 5)
+    # ------------------------------------------------------------------
+
+    async def create_pull_request_review(
+        self,
+        owner: str,
+        name: str,
+        pr_number: int,
+        body: str,
+        event: str = "COMMENT",
+        comments: list[dict] | None = None,
+        token: str | None = None,
+    ) -> dict:
+        """Create a pull request review via the GitHub PR Reviews API.
+
+        POST /repos/{owner}/{name}/pulls/{pr_number}/reviews.
+
+        Parameters:
+            body: Summary comment text for the review.
+            event: One of ``COMMENT``, ``APPROVE``, ``REQUEST_CHANGES``.
+            comments: Optional list of line-specific review comments, each a
+                dict with ``path``, ``position`` (1-indexed diff position), and
+                ``body``.
+            token: GitHub token for authentication.
+
+        Returns the parsed JSON response from GitHub.
+        """
+        if self._client is None:
+            self._client = httpx.AsyncClient(
+                base_url=self._base_url, timeout=30.0, follow_redirects=True
+            )
+            self._owns_client = True
+
+        headers = self._headers(token, "application/vnd.github+json")
+        headers["Content-Type"] = "application/json"
+
+        payload: dict = {
+            "body": body,
+            "event": event,
+        }
+        if comments:
+            payload["comments"] = comments
+
+        resp = await self._client.post(
+            f"/repos/{owner}/{name}/pulls/{pr_number}/reviews",
+            headers=headers,
+            json=payload,
+        )
+        if resp.status_code == 404:
+            raise RepoNotFoundError(
+                f"Pull request {owner}/{name}#{pr_number} not found"
+            )
+        if resp.status_code == 401:
+            raise GitHubAuthError(
+                f"PR review {owner}/{name}#{pr_number} returned 401: invalid token"
+            )
+        if resp.status_code == 403:
+            remaining = resp.headers.get("x-ratelimit-remaining")
+            if remaining == "0":
+                reset_at = resp.headers.get("x-ratelimit-reset")
+                reset_epoch = int(reset_at) if reset_at and reset_at.isdigit() else None
+                raise GitHubRateLimitError(
+                    f"PR review {owner}/{name}#{pr_number} returned 403 rate limit",
+                    reset_at=reset_epoch,
+                )
+            raise GitHubAuthError(
+                f"PR review {owner}/{name}#{pr_number} returned 403: forbidden"
+            )
+        resp.raise_for_status()
+        return resp.json()
+
+    @staticmethod
+    def map_lines_to_diff_positions(diff: str) -> dict[tuple[str, int], int]:
+        """Map ``(file_path, new_line_number)`` to diff position (1-indexed).
+
+        Parses a unified diff and builds a lookup from each added/modified line
+        in the *new* file to its position within the diff hunk. Positions are
+        1-indexed across the entire diff (including ``diff --git`` headers and
+        ``@@`` hunk headers as GitHub counts them).
+
+        Returns a dict mapping ``(path, new_line)`` -> position.
+        """
+        lines = diff.split("\n")
+        position = 0
+        mapping: dict[tuple[str, int], int] = {}
+        current_path: str | None = None
+        current_new_line: int | None = None
+
+        for line in lines:
+            position += 1
+            if line.startswith("diff --git "):
+                current_path = None
+                current_new_line = None
+                # Extract b/ path from "diff --git a/... b/..."
+                parts = line.split(" ")
+                for p in parts:
+                    if p.startswith("b/"):
+                        current_path = p[2:]
+                        break
+            elif line.startswith("+++ b/"):
+                if current_path is None:
+                    current_path = line[len("+++ b/"):]
+            elif line.startswith("@@ "):
+                # Parse hunk header: @@ -old_start,old_count +new_start,new_count @@
+                m = re.search(r"\+(\d+)(?:,\d+)?", line)
+                if m:
+                    current_new_line = int(m.group(1)) - 1  # will increment below
+            elif line.startswith("+") and not line.startswith("+++"):
+                if current_path is not None and current_new_line is not None:
+                    current_new_line += 1
+                    mapping[(current_path, current_new_line)] = position
+            elif not line.startswith("-"):
+                # Context or unchanged line: advances new line number
+                if current_new_line is not None:
+                    current_new_line += 1
+
+        return mapping
+

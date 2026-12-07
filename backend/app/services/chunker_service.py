@@ -32,6 +32,7 @@ _SUPPORTED_LANGUAGES: tuple[str, ...] = (
     "dart",
     "cpp",
     "java",
+    "go",
     "php",
     "sql",
 )
@@ -124,6 +125,15 @@ _LANGUAGE_CONFIG: dict[str, dict] = {
         "namespace_types": [],
         "comment_types": ["comment"],
         "decorator_types": ["modifiers"],
+    },
+    "go": {
+        "root": "source_file",
+        "function_types": ["function_declaration", "method_declaration"],
+        "class_types": [],
+        "wrapper_types": [],
+        "namespace_types": [],
+        "comment_types": ["comment"],
+        "decorator_types": [],
     },
     "php": {
         "root": "program",

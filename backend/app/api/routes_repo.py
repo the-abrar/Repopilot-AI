@@ -39,6 +39,9 @@ from app.services.github_service import (
     RepoTooLargeError,
 )
 from app.services.ingestion_service import get_bus, is_ingesting, start_ingestion
+from arq import create_pool
+from arq.connections import RedisSettings
+from redis.asyncio import Redis as AsyncRedis
 
 logger = logging.getLogger(__name__)
 
@@ -48,6 +51,137 @@ router = APIRouter(prefix="/api/repos", tags=["repositories"])
 _FILE_CACHE: dict[tuple[UUID, str], tuple[float, dict]] = {}
 _FILE_CACHE_TTL_SECONDS = 300.0
 _FILE_CACHE_MAX_ENTRIES = 100
+
+
+# ---------------------------------------------------------------------------
+# ARQ job enqueue helper
+# ---------------------------------------------------------------------------
+
+
+async def _enqueue_ingest_job(
+    repo_id: UUID,
+    owner: str,
+    name: str,
+    token: str | None,
+    branch: str | None = None,
+    max_files: int | None = None,
+) -> bool:
+    """Enqueue an ``ingest_repo`` ARQ job via Redis.
+
+    Returns True if the job was enqueued, False if Redis/ARQ is unavailable.
+    """
+    settings = get_settings()
+    try:
+        pool = await create_pool(
+            RedisSettings(host=settings.REDIS_HOST, port=settings.REDIS_PORT)
+        )
+        await pool.enqueue_job(
+            "ingest_repo",
+            repo_id=str(repo_id),
+            owner=owner,
+            name=name,
+            token=token,
+            branch=branch,
+            max_files=max_files,
+        )
+        await pool.close()
+        return True
+    except Exception:  # noqa: BLE001 — fall back to in-memory ingestion
+        logger.warning("ARQ enqueue failed; falling back to in-memory ingestion")
+        return False
+
+
+# ---------------------------------------------------------------------------
+# Redis Pub/Sub status stream (SSE)
+# ---------------------------------------------------------------------------
+
+
+async def _status_event_stream(
+    repo_id: UUID,
+    session: AsyncSession,
+    request: Request,
+) -> AsyncIterator[dict]:
+    """SSE event stream that subscribes to Redis Pub/Sub for ingestion progress.
+
+    Subscribes to channel ``ingestion:progress:{repo_id}`` and forwards each
+    message as an SSE ``progress`` event. If the repo is already in a terminal
+    state (indexed/failed), sends the terminal event once and completes.
+    """
+    settings = get_settings()
+
+    # If already terminal, send the stored status and finish.
+    repo = await session.get(Repository, repo_id)
+    if repo is None:
+        yield {"event": "error", "data": json.dumps({"detail": "Repository not found"})}
+        return
+    if repo.status in ("indexed", "failed"):
+        yield {
+            "event": "progress",
+            "data": _terminal_event(repo).model_dump_json(),
+        }
+        return
+
+    redis: AsyncRedis | None = None
+    try:
+        redis = AsyncRedis.from_url(
+            settings.REDIS_URL
+            or f"redis://{settings.REDIS_HOST}:{settings.REDIS_PORT}"
+        )
+        pubsub = redis.pubsub()
+        await pubsub.subscribe(f"ingestion:progress:{repo_id}")
+
+        while True:
+            if await request.is_disconnected():
+                break
+            message = await pubsub.get_message(
+                ignore_subscribe_messages=True, timeout=1.0
+            )
+            if message is not None:
+                data = message["data"]
+                if isinstance(data, bytes):
+                    data = data.decode()
+                yield {"event": "progress", "data": data}
+                try:
+                    payload = json.loads(data)
+                    if payload.get("stage") in ("indexed", "failed"):
+                        return
+                except (json.JSONDecodeError, AttributeError):
+                    pass
+    finally:
+        if redis is not None:
+            try:
+                await redis.close()
+            except Exception:  # noqa: BLE001
+                pass
+
+
+# ---------------------------------------------------------------------------
+# Architecture diagram helper
+# ---------------------------------------------------------------------------
+
+
+async def _get_or_generate_architecture(
+    repo_id: UUID,
+    session: AsyncSession,
+) -> str | None:
+    """Return the stored Mermaid diagram, generating it on demand if missing."""
+    from google.genai import Client
+
+    repo = await session.get(Repository, repo_id)
+    if repo is None:
+        return None
+    if repo.architecture_mermaid:
+        _, _ = _parse_stored_diagram(repo.architecture_mermaid)
+        return repo.architecture_mermaid
+
+    # Generate on demand.
+    llm_client: Client | None = None
+    if get_settings().GEMINI_API_KEY:
+        llm_client = Client(api_key=get_settings().GEMINI_API_KEY)
+    diagram = await generate_architecture_diagram(session, repo_id, llm_client)
+    if diagram:
+        await session.commit()
+    return diagram
 
 
 @router.get("", response_model=list[RepoResponse])
@@ -141,7 +275,8 @@ async def create_repository(
             content=RepoResponse.model_validate(repo).model_dump(mode="json"),
         )
 
-    started = await start_ingestion(
+    # Try ARQ background job first; fall back to in-memory ingestion.
+    enqueued = await _enqueue_ingest_job(
         repo.id,
         canonical_owner,
         canonical_name,
@@ -149,11 +284,20 @@ async def create_repository(
         branch=info.default_branch,
         max_files=body.max_files,
     )
-    if not started:
-        return JSONResponse(
-            status_code=200,
-            content=RepoResponse.model_validate(repo).model_dump(mode="json"),
+    if not enqueued:
+        started = await start_ingestion(
+            repo.id,
+            canonical_owner,
+            canonical_name,
+            token,
+            branch=info.default_branch,
+            max_files=body.max_files,
         )
+        if not started:
+            return JSONResponse(
+                status_code=200,
+                content=RepoResponse.model_validate(repo).model_dump(mode="json"),
+            )
 
     return RepoResponse.model_validate(repo)
 
@@ -418,4 +562,54 @@ async def repo_diagram_regenerate(
         )
     await session.commit()
     mermaid, source = _parse_stored_diagram(repo.architecture_mermaid)
+    return {"mermaid": mermaid, "source": source}
+
+
+@router.get("/{repo_id}/status")
+async def repo_status(
+    repo_id: UUID,
+    request: Request,
+    session: AsyncSession = Depends(get_db),
+):
+    """SSE stream of real-time ingestion progress via Redis Pub/Sub.
+
+    Subscribes to channel ``ingestion:progress:{repo_id}`` and forwards each
+    progress event as an SSE ``progress`` event. If the repo is already in a
+    terminal state (indexed/failed), sends the terminal event once and
+    completes.
+    """
+    repo = await session.get(Repository, repo_id)
+    if repo is None:
+        raise HTTPException(status_code=404, detail="Repository not found")
+
+    settings = get_settings()
+    return EventSourceResponse(
+        _status_event_stream(repo_id, session, request),
+        ping=settings.SSE_HEARTBEAT_SECONDS,
+    )
+
+
+@router.get("/{repo_id}/architecture")
+async def repo_architecture(
+    repo_id: UUID,
+    session: AsyncSession = Depends(get_db),
+):
+    """Return a Mermaid.js system architecture diagram for the repository.
+
+    Analyzes the repository file tree and key files (imports, directories,
+    languages) to generate a ``flowchart TD`` diagram. Returns the stored
+    diagram if already generated, otherwise generates it on demand (LLM with
+    deterministic fallback).
+    """
+    repo = await session.get(Repository, repo_id)
+    if repo is None:
+        raise HTTPException(status_code=404, detail="Repository not found")
+
+    diagram = await _get_or_generate_architecture(repo_id, session)
+    if diagram is None:
+        raise HTTPException(
+            status_code=404,
+            detail="No architecture diagram could be generated (repository not indexed)",
+        )
+    mermaid, source = _parse_stored_diagram(diagram)
     return {"mermaid": mermaid, "source": source}

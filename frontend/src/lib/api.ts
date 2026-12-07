@@ -93,7 +93,7 @@ export function subscribeIngestionEvents(
   onEvent: (event: IngestionEvent) => void,
   onError: (err: unknown) => void,
 ) {
-  const es = new EventSource(`${BASE_URL}/api/repos/${repoId}/events`);
+  const es = new EventSource(`${BASE_URL}/api/repos/${repoId}/status`);
 
   const handleProgress = (ev: MessageEvent) => {
     try {
