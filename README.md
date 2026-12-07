@@ -207,13 +207,40 @@ Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 
 ## ⭐ Star History
 
-<a href="https://www.star-history.com/?repos=jabirabrar004-creator%2FRepopilot-AI&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=jabirabrar004-creator/Repopilot-AI&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=jabirabrar004-creator/Repopilot-AI&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=jabirabrar004-creator/Repopilot-AI&type=date&legend=top-left" />
- </picture>
+<div align="center">
+
+<!-- Repo stats card (stars, forks, contributors, radar chart & global rank) -->
+<a href="https://www.star-history.com/jabirabrar004-creator/Repopilot-AI">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=jabirabrar004-creator/Repopilot-AI&style=landscape1&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=jabirabrar004-creator/Repopilot-AI&style=landscape1" />
+    <img alt="RepoPilot AI Star History Card" src="https://api.star-history.com/chart?repos=jabirabrar004-creator/Repopilot-AI&style=landscape1" width="100%" />
+  </picture>
 </a>
+
+<br />
+
+<!-- Global rank badge -->
+<a href="https://www.star-history.com/jabirabrar004-creator/Repopilot-AI">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=jabirabrar004-creator/Repopilot-AI&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=jabirabrar004-creator/Repopilot-AI" />
+    <img alt="Star History Rank" src="https://api.star-history.com/badge?repo=jabirabrar004-creator/Repopilot-AI" />
+  </picture>
+</a>
+
+<br /><br />
+
+<!-- Classic star growth chart -->
+<a href="https://www.star-history.com/?repos=jabirabrar004-creator%2FRepopilot-AI&type=date&legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=jabirabrar004-creator/Repopilot-AI&type=date&theme=dark&legend=top-left" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=jabirabrar004-creator/Repopilot-AI&type=date&legend=top-left" />
+    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=jabirabrar004-creator/Repopilot-AI&type=date&legend=top-left" />
+  </picture>
+</a>
+
+</div>
 
 ---
 
