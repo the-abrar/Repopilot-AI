@@ -1,4 +1,4 @@
-import type {
+﻿import type {
   ChatDone,
   ChatError,
   ChatMessage,
@@ -134,7 +134,7 @@ export async function streamChat(
   callbacks: StreamChatCallbacks,
   signal?: AbortSignal,
 ): Promise<void> {
-  const baseUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(
+  const baseUrl = (process.env.NEXT_PUBLIC_API_URL !== undefined && process.env.NEXT_PUBLIC_API_URL !== "" ? process.env.NEXT_PUBLIC_API_URL : (typeof window !== "undefined" && window.location.hostname === "localhost" ? "http://localhost:8000" : "")).replace(
     /\/$/,
     "",
   );
@@ -217,3 +217,4 @@ export async function streamChat(
     finish();
   }
 }
+
