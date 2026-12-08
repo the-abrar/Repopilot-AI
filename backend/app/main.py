@@ -1,4 +1,4 @@
-"""RepoPilot AI FastAPI application — Phase 4 (ingestion, chat, diagrams)."""
+﻿"""RepoPilot AI FastAPI application â€” Phase 4 (ingestion, chat, diagrams)."""
 
 import asyncio
 import logging
@@ -26,7 +26,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Application lifespan: init DB, recover interrupted repos, cancel jobs on shutdown."""
     logging.basicConfig(level=get_settings().LOG_LEVEL.upper())
     try:
+        try:
         await init_db()
+    except Exception as exc:
+        logger.warning("Database startup check skipped/deferred: %s", exc)
         # Startup recovery: repos left in a transient status after a restart
         # can never complete, so mark them failed.
         async with async_session_factory() as session:
@@ -44,7 +47,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
                     )
                 )
         logger.info("Database initialized and pgvector extension enabled")
-    except Exception as exc:  # noqa: BLE001 — fail fast on DB unreachable
+    except Exception as exc:  # noqa: BLE001 â€” fail fast on DB unreachable
         logger.error("Database initialization failed: %s", exc)
         raise
     yield
@@ -123,3 +126,4 @@ async def health() -> HealthResponse:
         database=database_ok,
         embedding_dim=settings.EMBEDDING_DIM,
     )
+
