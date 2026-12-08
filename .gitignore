@@ -21,3 +21,5 @@ pr_payload.json
 
 backend/.flashrank_cache/
 .flashrank_cache/
+.vercel
+.env*
