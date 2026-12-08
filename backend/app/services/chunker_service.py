@@ -16,7 +16,13 @@ from typing import Literal
 import asyncio
 
 from tree_sitter import Node
-from tree_sitter_language_pack import get_parser, has_language
+try:
+    from tree_sitter_language_pack import get_parser, has_language
+except ImportError:  # pragma: no cover
+    get_parser = None
+
+    def has_language(_name: str) -> bool:
+        return False
 
 from app.core.config import get_settings
 
