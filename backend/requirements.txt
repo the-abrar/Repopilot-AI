@@ -12,3 +12,9 @@ sse-starlette>=2.1.3
 tenacity>=9.0.0
 tree-sitter==0.27.0
 tree-sitter-language-pack==1.29.0
+arq==0.28.0
+FlashRank==0.2.10
+google-auth==2.63.3
+protobuf==7.36.2
+openai==3.65.0
+redis==5.3.1
