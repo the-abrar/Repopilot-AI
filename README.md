@@ -1,19 +1,21 @@
 <div align="center">
 
-<!-- Animated Hero Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&height=240&color=0:F97316,50:FB923C,100:7C2D12&text=RepoPilot%20AI&fontColor=ffffff&fontSize=64&fontAlignY=38&animation=fadeIn&desc=Agentic%20Developer%20Intelligence%20for%20any%20GitHub%20Repository&descSize=18&descAlignY=60" width="100%" alt="RepoPilot AI Banner" />
+<img src="docs/assets/hero.svg" width="100%" alt="RepoPilot AI - Agentic developer intelligence for any GitHub repository" />
 
-<!-- Animated Typing Tagline -->
 <a href="https://repopilot-ai-36o3.vercel.app">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=1000&color=F97316&center=true&vCenter=true&width=820&lines=Chat+with+any+GitHub+codebase;Verifiable+%5Bfile%3Astart-end%5D+line+citations;Auto-generated+Mermaid+architecture+diagrams;Automated+GitHub+Pull+Request+reviews" alt="Typing SVG" />
 </a>
 
 <br />
 
-<!-- Live Demo & Tech Stack Badges -->
 [![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-repopilot--ai--36o3.vercel.app-F97316?style=for-the-badge)](https://repopilot-ai-36o3.vercel.app)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-Repopilot--AI-181717?style=for-the-badge&logo=github)](https://github.com/jabirabrar004-creator/Repopilot-AI)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Repopilot--AI-181717?style=for-the-badge&logo=github)](https://github.com/the-abrar/Repopilot-AI)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+
+![Stars](https://img.shields.io/github/stars/the-abrar/Repopilot-AI?style=flat-square&logo=github&color=F97316)
+![Forks](https://img.shields.io/github/forks/the-abrar/Repopilot-AI?style=flat-square&logo=github&color=FB923C)
+![Issues](https://img.shields.io/github/issues/the-abrar/Repopilot-AI?style=flat-square&color=FBBF24)
+![Last Commit](https://img.shields.io/github/last-commit/the-abrar/Repopilot-AI?style=flat-square&color=2DD4BF)
 
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -25,11 +27,12 @@
 
 </div>
 
----
+<img src="docs/assets/divider.svg" width="100%" alt="" />
 
 ## 📑 Table of Contents
 
 - [✨ Overview](#-overview)
+- [⚙️ How It Works](#️-how-it-works)
 - [🖼️ Product Showcase & Screenshots](#️-product-showcase--screenshots)
 - [🚀 Key Capabilities](#-key-capabilities)
 - [🏗️ System Architecture](#️-system-architecture)
@@ -39,7 +42,7 @@
 - [⭐ Star History](#-star-history)
 - [🤝 Contributing & License](#-contributing--license)
 
----
+<img src="docs/assets/divider.svg" width="100%" alt="" />
 
 ## ✨ Overview
 
@@ -47,7 +50,13 @@
 
 🔗 **Live Application:** [https://repopilot-ai-36o3.vercel.app](https://repopilot-ai-36o3.vercel.app)
 
----
+<img src="docs/assets/divider.svg" width="100%" alt="" />
+
+## ⚙️ How It Works
+
+<img src="docs/assets/steps.svg" width="100%" alt="Pipeline: Ingest, Chunk, Embed, Retrieve, Answer" />
+
+<img src="docs/assets/divider.svg" width="100%" alt="" />
 
 ## 🖼️ Product Showcase & Screenshots
 
@@ -121,9 +130,16 @@
   </tr>
 </table>
 
----
+<img src="docs/assets/divider.svg" width="100%" alt="" />
 
 ## 🚀 Key Capabilities
+
+<img src="docs/assets/features.svg" width="100%" alt="Key capabilities: AST chunking, hybrid RAG, streaming citations, architecture diagrams, PR reviews, visionOS glass UI" />
+
+<details>
+<summary><b>Read the full capability details</b></summary>
+
+<br />
 
 - **🌳 AST-Aware Code Chunking (`Tree-sitter`):** Parses Python, TypeScript, JavaScript, Go, Rust, Java, and more into function/class-level semantic chunks instead of naive line splits.
 - **🔎 Hybrid RAG Retrieval (`pgvector` + FTS + RRF):** Combines dense vector cosine similarity (`gemini-embedding-001`) with PostgreSQL Full-Text Search (`tsvector`) via **Reciprocal Rank Fusion (RRF)** and optional FlashRank cross-encoder reranking.
@@ -132,9 +148,16 @@
 - **🤖 Automated GitHub PR Reviewer:** Listens to GitHub `pull_request` webhooks (`HMAC-SHA256` verified), retrieves relevant codebase context via RAG, and posts structured bug, security, and performance reviews directly onto the PR.
 - **🪟 Apple visionOS Liquid Glass UI:** Built with Next.js, Tailwind CSS, and Framer Motion featuring a looping iridescent liquid-ring backdrop, reactive AI orb avatar (`idle`, `thinking`, `speaking`), and mobile-first floating navigation.
 
----
+</details>
+
+<img src="docs/assets/divider.svg" width="100%" alt="" />
 
 ## 🏗️ System Architecture
+
+<img src="docs/assets/architecture.svg" width="100%" alt="Animated system architecture: GitHub, AST chunker, PostgreSQL with pgvector, FastAPI, LLM, Next.js UI and PR reviewer" />
+
+<details>
+<summary><b>View as an editable Mermaid diagram</b></summary>
 
 ```mermaid
 flowchart LR
@@ -148,9 +171,13 @@ flowchart LR
     PRW -->|RAG Context + Review| GH
 ```
 
----
+</details>
+
+<img src="docs/assets/divider.svg" width="100%" alt="" />
 
 ## 🛠️ Tech Stack
+
+<img src="docs/assets/tech.svg" width="100%" alt="Tech stack marquee: Next.js, React, TypeScript, Tailwind, FastAPI, Python, PostgreSQL, pgvector, Tree-sitter, Gemini, Groq" />
 
 | Layer | Technologies |
 | :--- | :--- |
@@ -160,9 +187,16 @@ flowchart LR
 | **Database** | PostgreSQL 16 + `pgvector` (`HNSW` / cosine similarity + GIN full-text search) |
 | **Deployment** | Vercel (Frontend & Serverless API), Supabase / Docker Compose |
 
----
+<img src="docs/assets/divider.svg" width="100%" alt="" />
 
 ## 🗺️ Project Roadmap
+
+<img src="docs/assets/roadmap.svg" width="100%" alt="Roadmap: phases 1 to 6 shipped, phase 7 multi-repo search and GitHub App next" />
+
+<details>
+<summary><b>Phase details</b></summary>
+
+<br />
 
 - [x] **Phase 1 — Core Backend & Vector Schema:** FastAPI async architecture, SQLAlchemy 2.0 models, `pgvector` schema, and environment validation.
 - [x] **Phase 2 — GitHub Ingestion & AST Chunking:** Recursive GitHub tree fetcher, smart file filtering, and Tree-sitter AST symbol extraction with live SSE progress tracking.
@@ -172,13 +206,15 @@ flowchart LR
 - [x] **Phase 6 — visionOS Spatial Liquid Glass UI:** Multi-device responsive Next.js interface with reactive AI orb avatar, solar-orange glass surfaces, and cloud deployment.
 - [ ] **Phase 7 — Multi-Repo Cross-Search & GitHub App:** Organization-wide cross-repository querying and one-click GitHub Marketplace App installation.
 
----
+</details>
+
+<img src="docs/assets/divider.svg" width="100%" alt="" />
 
 ## 💻 Local Setup & Development
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/jabirabrar004-creator/Repopilot-AI.git
+git clone https://github.com/the-abrar/Repopilot-AI.git
 cd Repopilot-AI
 ```
 
@@ -203,54 +239,52 @@ npm run dev
 ```
 Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 
----
+<img src="docs/assets/divider.svg" width="100%" alt="" />
 
 ## ⭐ Star History
 
 <div align="center">
 
 <!-- Repo stats card (stars, forks, contributors, radar chart & global rank) -->
-<a href="https://www.star-history.com/jabirabrar004-creator/Repopilot-AI">
+<a href="https://www.star-history.com/the-abrar/Repopilot-AI">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=jabirabrar004-creator/Repopilot-AI&style=landscape1&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=jabirabrar004-creator/Repopilot-AI&style=landscape1" />
-    <img alt="RepoPilot AI Star History Card" src="https://api.star-history.com/chart?repos=jabirabrar004-creator/Repopilot-AI&style=landscape1" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=the-abrar/Repopilot-AI&style=landscape1&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=the-abrar/Repopilot-AI&style=landscape1" />
+    <img alt="RepoPilot AI Star History Card" src="https://api.star-history.com/chart?repos=the-abrar/Repopilot-AI&style=landscape1" width="100%" />
   </picture>
 </a>
 
 <br />
 
 <!-- Global rank badge -->
-<a href="https://www.star-history.com/jabirabrar004-creator/Repopilot-AI">
+<a href="https://www.star-history.com/the-abrar/Repopilot-AI">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=jabirabrar004-creator/Repopilot-AI&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=jabirabrar004-creator/Repopilot-AI" />
-    <img alt="Star History Rank" src="https://api.star-history.com/badge?repo=jabirabrar004-creator/Repopilot-AI" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=the-abrar/Repopilot-AI&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=the-abrar/Repopilot-AI" />
+    <img alt="Star History Rank" src="https://api.star-history.com/badge?repo=the-abrar/Repopilot-AI" />
   </picture>
 </a>
 
 <br /><br />
 
 <!-- Classic star growth chart -->
-<a href="https://www.star-history.com/?repos=jabirabrar004-creator%2FRepopilot-AI&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=the-abrar%2FRepopilot-AI&type=date&legend=top-left">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=jabirabrar004-creator/Repopilot-AI&type=date&theme=dark&legend=top-left" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=jabirabrar004-creator/Repopilot-AI&type=date&legend=top-left" />
-    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=jabirabrar004-creator/Repopilot-AI&type=date&legend=top-left" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=the-abrar/Repopilot-AI&type=date&theme=dark&legend=top-left" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=the-abrar/Repopilot-AI&type=date&legend=top-left" />
+    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=the-abrar/Repopilot-AI&type=date&legend=top-left" />
   </picture>
 </a>
 
 </div>
 
----
+<img src="docs/assets/divider.svg" width="100%" alt="" />
 
 ## 🤝 Contributing & License
 
 Contributions, issues, and feature requests are welcome! Feel free to open an issue or submit a pull request.  
 Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for more information.
 
-<div align="center">
+<br />
 
-⭐ If RepoPilot AI helps you, please give the repo a star!
-
-</div>
+<img src="docs/assets/footer.svg" width="100%" alt="If RepoPilot AI helps you, give it a star" />

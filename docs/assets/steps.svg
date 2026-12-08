@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 210" width="1280" height="210" fill="none" role="img"><defs><linearGradient id="ln" gradientUnits="userSpaceOnUse" x1="110" y1="0" x2="1170" y2="0"><stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#FBBF24"/></linearGradient>
+<filter id="g2" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<rect width="1280" height="210" rx="26" fill="#0D0B0A"/>
+<path d="M110 80 H1170" stroke="rgba(255,255,255,.10)" stroke-width="4" stroke-linecap="round"/>
+<path d="M110 80 H1170" stroke="url(#ln)" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">
+  <animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;.75;1" dur="6s" repeatCount="indefinite"/></path>
+<circle cy="80" r="8" fill="#fff"><animate attributeName="cx" values="110;1170;1170" keyTimes="0;.75;1" dur="6s" repeatCount="indefinite"/></circle>
+<circle cy="80" r="16" fill="#F97316" opacity=".6" filter="url(#g2)"><animate attributeName="cx" values="110;1170;1170" keyTimes="0;.75;1" dur="6s" repeatCount="indefinite"/></circle><g>
+  <circle cx="110" cy="80" r="28" stroke="#F97316" stroke-width="2" opacity="0">
+    <animate attributeName="r" values="28;50;50" keyTimes="0;.3;1" dur="6s" begin="0.0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".9;0;0" keyTimes="0;.3;1" dur="6s" begin="0.0s" repeatCount="indefinite"/></circle>
+  <circle cx="110" cy="80" r="28" fill="#17110D" stroke="#FB923C" stroke-width="2.4"/>
+  <text x="110" y="88" text-anchor="middle" font-family="'SF Pro Display','Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="24" font-weight="800" fill="#FDBA74">1</text>
+  <text x="110" y="142" text-anchor="middle" font-family="'SF Pro Display','Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#FAFAF9">Ingest</text>
+  <text x="110" y="168" text-anchor="middle" font-family="'SF Mono','Fira Code',Consolas,'Courier New',monospace" font-size="13" fill="#A8A29E">GitHub tree + private PAT</text></g><g>
+  <circle cx="375" cy="80" r="28" stroke="#F97316" stroke-width="2" opacity="0">
+    <animate attributeName="r" values="28;50;50" keyTimes="0;.3;1" dur="6s" begin="1.125s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".9;0;0" keyTimes="0;.3;1" dur="6s" begin="1.125s" repeatCount="indefinite"/></circle>
+  <circle cx="375" cy="80" r="28" fill="#17110D" stroke="#FB923C" stroke-width="2.4"/>
+  <text x="375" y="88" text-anchor="middle" font-family="'SF Pro Display','Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="24" font-weight="800" fill="#FDBA74">2</text>
+  <text x="375" y="142" text-anchor="middle" font-family="'SF Pro Display','Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#FAFAF9">Chunk</text>
+  <text x="375" y="168" text-anchor="middle" font-family="'SF Mono','Fira Code',Consolas,'Courier New',monospace" font-size="13" fill="#A8A29E">Tree-sitter AST symbols</text></g><g>
+  <circle cx="640" cy="80" r="28" stroke="#F97316" stroke-width="2" opacity="0">
+    <animate attributeName="r" values="28;50;50" keyTimes="0;.3;1" dur="6s" begin="2.25s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".9;0;0" keyTimes="0;.3;1" dur="6s" begin="2.25s" repeatCount="indefinite"/></circle>
+  <circle cx="640" cy="80" r="28" fill="#17110D" stroke="#FB923C" stroke-width="2.4"/>
+  <text x="640" y="88" text-anchor="middle" font-family="'SF Pro Display','Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="24" font-weight="800" fill="#FDBA74">3</text>
+  <text x="640" y="142" text-anchor="middle" font-family="'SF Pro Display','Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#FAFAF9">Embed</text>
+  <text x="640" y="168" text-anchor="middle" font-family="'SF Mono','Fira Code',Consolas,'Courier New',monospace" font-size="13" fill="#A8A29E">gemini-embedding-001</text></g><g>
+  <circle cx="905" cy="80" r="28" stroke="#F97316" stroke-width="2" opacity="0">
+    <animate attributeName="r" values="28;50;50" keyTimes="0;.3;1" dur="6s" begin="3.375s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".9;0;0" keyTimes="0;.3;1" dur="6s" begin="3.375s" repeatCount="indefinite"/></circle>
+  <circle cx="905" cy="80" r="28" fill="#17110D" stroke="#FB923C" stroke-width="2.4"/>
+  <text x="905" y="88" text-anchor="middle" font-family="'SF Pro Display','Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="24" font-weight="800" fill="#FDBA74">4</text>
+  <text x="905" y="142" text-anchor="middle" font-family="'SF Pro Display','Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#FAFAF9">Retrieve</text>
+  <text x="905" y="168" text-anchor="middle" font-family="'SF Mono','Fira Code',Consolas,'Courier New',monospace" font-size="13" fill="#A8A29E">pgvector + FTS + RRF</text></g><g>
+  <circle cx="1170" cy="80" r="28" stroke="#F97316" stroke-width="2" opacity="0">
+    <animate attributeName="r" values="28;50;50" keyTimes="0;.3;1" dur="6s" begin="4.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".9;0;0" keyTimes="0;.3;1" dur="6s" begin="4.5s" repeatCount="indefinite"/></circle>
+  <circle cx="1170" cy="80" r="28" fill="#17110D" stroke="#FB923C" stroke-width="2.4"/>
+  <text x="1170" y="88" text-anchor="middle" font-family="'SF Pro Display','Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="24" font-weight="800" fill="#FDBA74">5</text>
+  <text x="1170" y="142" text-anchor="middle" font-family="'SF Pro Display','Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#FAFAF9">Answer</text>
+  <text x="1170" y="168" text-anchor="middle" font-family="'SF Mono','Fira Code',Consolas,'Courier New',monospace" font-size="13" fill="#A8A29E">SSE stream + citations</text></g></svg>
